@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ALJEBRA - Petualangan Menaklukkan Dunia Aljabar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            background: #1a1a2e;
+            color: white;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-playful {
+            font-family: 'Fredoka One', cursive;
+        }
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow: hidden;
+        }
+        .scene.active {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="scene active bg-blue-500 justify-center items-center">
+        <div class="text-center">
+            <h1 class="text-6xl font-playful mb-4 animate__animated animate__bounceIn">ALJEBRA</h1>
+            <div class="w-48 h-2 bg-blue-800 rounded-full mx-auto overflow-hidden">
+                <div id="loading-bar" class="h-full bg-yellow-400 w-0"></div>
+            </div>
+            <p class="mt-2 text-sm">Memuat Petualangan...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="scene bg-gradient-to-b from-blue-400 to-blue-600">
+        <!-- Background Elements will be added via JS/CSS -->
+        <div class="z-10 flex flex-col items-center justify-center h-full px-6 text-center">
+            <h1 class="text-5xl font-playful text-white drop-shadow-lg mb-2">ALJEBRA</h1>
+            <p class="text-lg text-blue-100 mb-12">Petualangan Menaklukkan Dunia Aljabar</p>
+
+            <div class="space-y-4 w-full max-w-[280px]">
+                <button id="btn-play" class="w-full py-4 bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold rounded-2xl shadow-xl transform transition hover:scale-105 active:scale-95 text-xl font-playful">PLAY</button>
+                <button id="btn-profile" class="w-full py-4 bg-white hover:bg-gray-100 text-blue-600 font-bold rounded-2xl shadow-xl transform transition hover:scale-105 active:scale-95 text-xl font-playful">PROFILE</button>
+                <button id="btn-settings" class="w-full py-4 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-2xl shadow-xl transform transition hover:scale-105 active:scale-95 text-xl font-playful">SETTINGS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- World Map -->
+    <div id="world-map" class="scene bg-blue-300">
+        <div class="p-4 flex justify-between items-center bg-white/20 backdrop-blur-md">
+            <button id="back-to-menu" class="p-2 bg-white rounded-full text-blue-600 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <div class="flex items-center space-x-2 bg-white/30 px-4 py-1 rounded-full">
+                <span class="font-bold text-yellow-400">XP</span>
+                <span id="player-xp" class="font-bold">0</span>
+            </div>
+        </div>
+        <div id="map-container" class="flex-1 overflow-auto p-8 relative">
+            <!-- Map islands will be generated here -->
+        </div>
+    </div>
+
+    <!-- Game UI / Gameplay -->
+    <div id="gameplay" class="scene bg-white text-gray-800">
+        <!-- Gameplay UI will be dynamic -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
