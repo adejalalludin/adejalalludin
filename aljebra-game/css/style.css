@@ -1,0 +1,73 @@
+/* Custom styles for Aljebra Game */
+:root {
+    --primary-blue: #3b82f6;
+    --secondary-blue: #1d4ed8;
+    --accent-yellow: #facc15;
+}
+
+body {
+    background: #1a1a2e;
+}
+
+/* Background Animations */
+.bg-animate {
+    background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #60a5fa, #1e40af);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Animation */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+/* Button Bounce */
+.btn-bounce:active {
+    transform: scale(0.9);
+}
+
+/* Map Island */
+.island-node {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 3px solid white;
+}
+
+.island-node.locked {
+    background: #4b5563 !important;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
