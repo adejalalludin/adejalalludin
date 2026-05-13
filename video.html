@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Video Pembelajaran - Paddle Pop: Aljabar</title>
+    <link rel="stylesheet" href="css/game.css">
+    <style>
+        .video-page {
+            flex: 1;
+            background: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            aspect-ratio: 9/16;
+            background: #000;
+            border: 10px solid #444;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .play-btn-large {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--primary-yellow);
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1abc9c, #16a085);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lion-tutor {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .video-controls {
+            width: 100%;
+            height: 60px;
+            background: rgba(0,0,0,0.8);
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 15px;
+            z-index: 20;
+        }
+
+        .video-progress {
+            flex: 1;
+            height: 6px;
+            background: #555;
+            border-radius: 3px;
+        }
+
+        .video-progress-fill {
+            width: 40%;
+            height: 100%;
+            background: var(--primary-yellow);
+            border-radius: 3px;
+        }
+
+        .video-title {
+            font-family: 'Baloo 2', cursive;
+            color: white;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .action-btns {
+            width: 100%;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="video-page">
+            <h2 class="video-title" id="video-title">Persiapan Petualangan</h2>
+
+            <div class="phone-mockup">
+                <div class="video-overlay" id="overlay">
+                    <div class="play-btn-large animate-pulse" onclick="startVideo()">▶️</div>
+                    <p class="text-bubble">Klik untuk Menyimak</p>
+                </div>
+
+                <div class="video-placeholder">
+                    <div class="lion-tutor animate-float">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="110" r="70" fill="#f39c12" />
+                            <circle cx="100" cy="110" r="55" fill="#f1c40f" />
+                            <circle cx="75" cy="100" r="8" fill="#2c3e50" />
+                            <circle cx="125" cy="100" r="8" fill="#2c3e50" />
+                            <path d="M90 125 Q100 135 110 125" stroke="#2c3e50" stroke-width="5" fill="none" stroke-linecap="round" />
+                            <!-- Glasses for Tutor look -->
+                            <circle cx="75" cy="100" r="15" stroke="#2c3e50" stroke-width="3" fill="none" />
+                            <circle cx="125" cy="100" r="15" stroke="#2c3e50" stroke-width="3" fill="none" />
+                            <line x1="90" y1="100" x2="110" y2="100" stroke="#2c3e50" stroke-width="3" />
+                        </svg>
+                    </div>
+                    <div class="glass-panel" style="color: white; font-size: 0.9rem;">
+                        <p id="tutor-text">Halo Adventurer! Sebelum mulai, perhatikan cara mengerjakan soal ini ya...</p>
+                    </div>
+                </div>
+
+                <div class="video-controls">
+                    <span>⏸️</span>
+                    <div class="video-progress">
+                        <div class="video-progress-fill" id="video-progress"></div>
+                    </div>
+                    <span>🔊</span>
+                </div>
+            </div>
+
+            <div class="action-btns">
+                <button class="btn-glossy btn-yellow" onclick="window.location.href='game.html'">LANJUT MAIN</button>
+                <button class="btn-glossy btn-blue" onclick="window.location.href='map.html'">KEMBALI KE PETA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script>
+        const levelTitles = {
+            1: "Operasi Hitung Dasar",
+            2: "Mengenal Variabel (x dan y)",
+            3: "Menyelesaikan Persamaan",
+            4: "Tantangan Aljabar Konkret"
+        };
+
+        const levelInstructions = {
+            1: "Hitunglah hasil dari operasi matematika yang muncul di awan. Gunakan keypad untuk menjawab!",
+            2: "Variabel adalah huruf pengganti angka. Jika x=2, berapakah x+3? Fokus ya!",
+            3: "Cari nilai x yang membuat persamaan menjadi benar. Pindahkan angka ke sisi lain!",
+            4: "Tarik (drag) elemen aljabar ke kotak yang benar untuk menyederhanakan ekspresi!"
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentLevel = gameState.state.level || 1;
+            document.getElementById('video-title').innerText = levelTitles[currentLevel];
+            document.getElementById('tutor-text').innerText = levelInstructions[currentLevel];
+        });
+
+        function startVideo() {
+            document.getElementById('overlay').style.display = 'none';
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                document.getElementById('video-progress').style.width = progress + '%';
+                if (progress >= 100) clearInterval(interval);
+            }, 50);
+        }
+    </script>
+</body>
+</html>

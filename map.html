@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Peta Dunia - Paddle Pop: Aljabar</title>
+    <link rel="stylesheet" href="css/game.css">
+    <style>
+        .map-container {
+            flex: 1;
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 50px 0 100px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .map-path {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 1200px;
+            z-index: 1;
+        }
+
+        .island-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 1000px;
+            z-index: 2;
+        }
+
+        .island {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .island:hover {
+            transform: scale(1.1);
+        }
+
+        .island-circle {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            border: 8px solid #fff;
+            box-shadow: 0 10px 0 rgba(0,0,0,0.1), inset 0 -5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .island.locked .island-circle {
+            background: #bdc3c7;
+            filter: grayscale(1);
+            cursor: not-allowed;
+        }
+
+        .island.locked::after {
+            content: '🔒';
+            position: absolute;
+            font-size: 2rem;
+            z-index: 3;
+            top: 20px;
+        }
+
+        .island-label {
+            margin-top: 10px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-family: 'Baloo 2', cursive;
+            color: #2f3640;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            white-space: nowrap;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        /* Island Positions (Winding Path) */
+        .island-1 { bottom: 50px; left: 50%; transform: translateX(-50%); }
+        .island-2 { bottom: 300px; left: 20%; }
+        .island-3 { bottom: 550px; right: 20%; }
+        .island-4 { bottom: 800px; left: 50%; transform: translateX(-50%); }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            width: 100px;
+            height: 40px;
+            border-radius: 20px;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: moveCloud 20s infinite linear;
+        }
+
+        @keyframes moveCloud {
+            from { left: -150px; }
+            to { left: 500px; }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <a href="index.html" class="back-btn">⬅️</a>
+
+        <div class="map-container" id="map-scroll">
+            <svg class="map-path" viewBox="0 0 300 1200">
+                <path d="M150 1150 Q50 950 150 850 T150 550 T150 250" stroke="rgba(255,255,255,0.4)" stroke-width="20" fill="none" stroke-dasharray="30, 20" />
+            </svg>
+
+            <div class="cloud" style="top: 100px; animation-duration: 25s;"></div>
+            <div class="cloud" style="top: 400px; animation-duration: 35s; animation-delay: -5s;"></div>
+            <div class="cloud" style="top: 700px; animation-duration: 30s; animation-delay: -10s;"></div>
+
+            <div class="island-container">
+                <!-- Level 1 -->
+                <div class="island island-1" id="level-1" onclick="startLevel(1)">
+                    <div class="island-circle" style="background: #2ecc71;">🏝️</div>
+                    <div class="island-label">1. Operasi Hitung</div>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="island island-2 locked" id="level-2" onclick="startLevel(2)">
+                    <div class="island-circle" style="background: #3498db;">❄️</div>
+                    <div class="island-label">2. Variabel</div>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="island island-3 locked" id="level-3" onclick="startLevel(3)">
+                    <div class="island-circle" style="background: #f1c40f;">💎</div>
+                    <div class="island-label">3. Persamaan</div>
+                </div>
+
+                <!-- Level 4 -->
+                <div class="island island-4 locked" id="level-4" onclick="startLevel(4)">
+                    <div class="island-circle" style="background: #e74c3c;">🏰</div>
+                    <div class="island-label">4. Aljabar Hard</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const unlocked = gameState.state.unlockedLevels;
+            unlocked.forEach(lvl => {
+                const el = document.getElementById(`level-${lvl}`);
+                if (el) el.classList.remove('locked');
+            });
+
+            // Scroll to bottom (start of map)
+            const mapScroll = document.getElementById('map-scroll');
+            mapScroll.scrollTop = mapScroll.scrollHeight;
+        });
+
+        function startLevel(lvl) {
+            if (gameState.state.unlockedLevels.includes(lvl)) {
+                // Save current selected level to state
+                gameState.state.level = lvl;
+                gameState.saveState();
+                window.location.href = 'video.html';
+            } else {
+                alert('Level ini masih terkunci! Selesaikan level sebelumnya ya.');
+            }
+        }
+    </script>
+</body>
+</html>

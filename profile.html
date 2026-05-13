@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profil - Paddle Pop: Aljabar</title>
+    <link rel="stylesheet" href="css/game.css">
+    <style>
+        .profile-container {
+            flex: 1;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-frame {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            border: 6px solid var(--primary-yellow);
+        }
+
+        .avatar-frame svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .player-name {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2rem;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        .stats-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            margin-bottom: 20px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+        }
+
+        .rank-badge {
+            background: var(--primary-yellow);
+            color: #2f3640;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+
+        .badge-item {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .badge-item.unlocked {
+            filter: grayscale(0);
+            opacity: 1;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="avatar-frame animate-float">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="110" r="70" fill="#f39c12" />
+                        <circle cx="100" cy="110" r="55" fill="#f1c40f" />
+                        <circle cx="75" cy="100" r="8" fill="#2c3e50" />
+                        <circle cx="125" cy="100" r="8" fill="#2c3e50" />
+                        <path d="M90 125 Q100 135 110 125" stroke="#2c3e50" stroke-width="5" fill="none" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2 class="player-name" id="player-name">Explorer Singa</h2>
+                <div class="rank-badge" id="rank-name">Junior</div>
+            </div>
+
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-label">
+                        <span>XP Progress</span>
+                        <span id="xp-text">0 / 500</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">
+                        <span>Level Terbuka</span>
+                        <span id="unlocked-count">1 / 4</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-bubble" style="margin-bottom: 15px;">Koleksi Badge</h3>
+            <div class="badge-grid">
+                <div class="badge-item unlocked">🦁</div>
+                <div class="badge-item" id="badge-2">🔥</div>
+                <div class="badge-item" id="badge-3">💎</div>
+                <div class="badge-item" id="badge-4">🏆</div>
+                <div class="badge-item" id="badge-5">⭐</div>
+                <div class="badge-item" id="badge-6">⚔️</div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <span class="nav-icon">👤</span>
+                <span>Profil</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = gameState.state;
+            const rank = gameState.getRank();
+            const nextXP = gameState.getXPForNextRank();
+
+            document.getElementById('player-name').innerText = state.playerName;
+            document.getElementById('rank-name').innerText = rank;
+            document.getElementById('xp-text').innerText = `${state.xp} / ${nextXP}`;
+            document.getElementById('unlocked-count').innerText = `${state.unlockedLevels.length} / 4`;
+
+            const progress = (state.xp / nextXP) * 100;
+            document.getElementById('xp-progress').style.width = `${Math.min(progress, 100)}%`;
+
+            // Unlock badges based on XP
+            if (state.xp >= 500) document.getElementById('badge-2').classList.add('unlocked');
+            if (state.xp >= 1500) document.getElementById('badge-3').classList.add('unlocked');
+            if (state.xp >= 3000) document.getElementById('badge-4').classList.add('unlocked');
+        });
+    </script>
+</body>
+</html>
